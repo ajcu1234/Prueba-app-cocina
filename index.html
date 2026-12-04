@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi Cocina">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#d9480f">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC3klEQVR4nO3dwVEUQRiA0cXyrhlwIwFC8KKZGJKZcDIEA5CbGRCCV6T4YMHt7o7oV+77bFYad6vvpn6Zmqufj99dMBHvNh9QFwvsRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgfp4+oDOBdXN3f3P95++7zmOM7JhRcAPsjivs0T2f2y8kQZz/713ds6jmPO/c597BvH8Wd92z72jYNnbRrHS4fBnsNj0zg4hjhI4iCJg7RpHC/d+txzq3TTODjGvnEcPwz2HBuHneM4HHfWty3jsHkch+fO/c5lHNbesr/68XPVVz/i8vqfj39+LTqOR9x+/7Lke5fFcV5lnL0lfay5rCjjpZas2II4lPE689dt9x+kPEEcJHGQxEESB0kcpAVxrNrve+vmr9uayaGPl9pph/Tm7uG9DJ5web3k8ffZ91b2fMb/hGbeKJ4XhyxOaE4iky4ryjitOes5Iw5ljDBhVYfHoYxxRq+tTTDS2DiMjdGGrrDJQRoYh7Exx7h1NjlI4iD91w6pC8eb8OrtVJODJA6SOEjiIImDJA6SOEjiIImDJA7SwAeMba5PM+h5Y5ODJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEgD49j8RfDTjFtnk4M0Ng7DY7ShK2xykIbHYXiMM3ptZ0wOfYwwYVUnXVb0cVpz1tMLAN+Y9/kCwPsk8grzp++aOHgT/CtLEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHKS/Q3J0rmw5HyIAAAAASUVORK5CYII=">
+<title>Mi Cocina</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#2b2520;--mu:#7a6f64;--ac:#d9480f;--ln:#e8e0d5;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1917;--card:#292524;--tx:#f3ede4;--mu:#a8a095;--ac:#ff8a4c;--ln:#3d3732;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:22px;margin:4px 0}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:12px}
+input,button,textarea{font:inherit;color:var(--tx)}
+input,textarea{width:100%;padding:10px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);margin-bottom:8px}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--ac);color:#fff;font-weight:600;cursor:pointer}
+button.g{background:transparent;color:var(--mu);border:1px solid var(--ln)}
+.tabs{display:flex;gap:6px;margin:10px 0 12px}
+.tabs button{flex:1;background:var(--card);color:var(--mu);border:1px solid var(--ln);padding:9px 4px;font-size:14px}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+a{color:var(--ac);font-size:13px;word-break:break-all}
+ul{list-style:none;padding:0;margin:8px 0 0}
+li{padding:6px 0;border-top:1px solid var(--ln);display:flex;gap:8px;align-items:flex-start}
+.mu{color:var(--mu);font-size:13px}
+.warn{background:#fff3bf;color:#5c4400;border-radius:8px;padding:8px;font-size:13px;margin:8px 0}
+.chk{width:auto;margin:3px 0 0}
+.done{text-decoration:line-through;opacity:.5}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal .d{font-size:12px;color:var(--mu);text-align:center;padding:2px 0}
+.cell{min-height:72px;background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:3px;overflow:hidden;cursor:pointer;font-size:10px;line-height:1.2}
+.cell.t{border-color:var(--ac);border-width:2px}
+.cell.o{opacity:.35}
+.cell b{display:block;font-size:12px;margin-bottom:1px}
+.cell span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:20}
+.sheet>div{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+.sm{padding:4px 8px;font-size:12px;margin-left:4px}
+.lk{display:flex;gap:10px;margin-top:2px;font-size:13px}
+</style></head><body><main>
+<div class="row"><h1>🍳 Mi Cocina</h1><button class="g" id="mb">⇄ Compartir</button></div>
+<div class="mu" id="st"></div>
+<div class="tabs" id="tabs"></div>
+<div id="v"></div>
+</main>
+<script>
+const MES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+let S={recipes:[],plan:{},chk:{},del:{},room:""},tab="rec",cur=new Date(),sel=null,clip=null,edit=null,menu=false,msg="",busy=false,offer=null,form={tt:"",uu:"",ii:""};
+try{Object.assign(S,JSON.parse(localStorage.getItem("cocina")||"{}"))}catch(e){}
+S.del=S.del||{};
+const save=q=>{try{localStorage.setItem("cocina",JSON.stringify(S))}catch(e){}if(!q&&S.room){clearTimeout(tm);tm=setTimeout(sync,1200)}};
+const $=id=>document.getElementById(id);
+const val=id=>$(id)?$(id).value:"";
+function h(t,a,...c){const e=document.createElement(t);for(const k in a||{}){if(k.startsWith("on"))e[k]=a[k];else if(a[k]!=null)e.setAttribute(k,a[k])}c.flat().filter(x=>x!=null&&x!==false).forEach(x=>e.append(x));return e}
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const clean=t=>t.replace(/^[\d\s.,\/½¼¾-]+(g|gr|kg|ml|l|cl|cucharadas?|cucharaditas?|tazas?|dientes?|uds?|unidades?|latas?|pizcas?)?\s*(de\s+)?/i,"").trim()||t;
+let syncing=false,tm=null,syncMsg="";
+const API="https://jsonblob.com/api/jsonBlob";
+const srt=x=>Object.fromEntries(Object.keys(x||{}).sort().map(k=>[k,x[k]]));
+const norm=d=>JSON.stringify({recipes:[...(d.recipes||[])].sort((a,b)=>a.id-b.id),plan:srt(d.plan),del:srt(d.del)});
+function mergeData(x,y){
+  const dx=x.del||{},dy=y.del||{},del={...dx,...dy};
+  for(const k in dx)del[k]=Math.max(dx[k],dy[k]||0);
+  const m=new Map();
+  [...(x.recipes||[]),...(y.recipes||[])].forEach(r=>{const o=m.get(r.id);if(!o||(r.u||0)>(o.u||0))m.set(r.id,r)});
+  const recipes=[...m.values()].filter(r=>!(del[r.id]>(r.u||0))).sort((a,b)=>b.id-a.id);
+  const plan={...(x.plan||{})};
+  for(const k in y.plan||{}){if(!plan[k]||(y.plan[k].u||0)>(plan[k].u||0))plan[k]=y.plan[k]}
+  return{recipes,plan,del};
+}
+function stat(){const e=$("st");if(e)e.textContent=S.room?(syncMsg||"🔄 Cocina compartida activa"):"📱 Datos solo en este móvil. Pulsa Compartir para sincronizar."}
+async function sync(){
+  if(!S.room||syncing)return;syncing=true;
+  try{
+    const r=await fetch(API+"/"+S.room,{headers:{Accept:"application/json"}});
+    if(!r.ok)throw new Error("get");
+    const rem=await r.json(),m=mergeData(S,rem),chg=norm(m)!==norm(S);
+    S.recipes=m.recipes;S.plan=m.plan;S.del=m.del;
+    if(norm(m)!==norm(rem)){const p=await fetch(API+"/"+S.room,{method:"PUT",headers:{"Content-Type":"application/json",Accept:"application/json"},body:norm(m)});if(!p.ok)throw new Error("put")}
+    syncMsg="🔄 Sincronizado "+new Date().toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"});
+    save(true);if(chg&&!sel&&!menu)render();
+  }catch(e){syncMsg="⚠️ Sin conexión: se sincronizará más tarde"}
+  syncing=false;stat();
+}
+async function createRoom(){
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:norm(S)});
+    const id=(r.headers.get("Location")||"").split("/").pop();
+    if(!r.ok||!id)throw new Error("x");
+    S.room=id;save(true);msg="";syncMsg="🔄 Cocina creada";
+  }catch(e){msg="No pude crear la cocina compartida (sin conexión o servicio no disponible)."}
+  render();
+}
+async function shareLink(){
+  const u=location.origin+location.pathname+"#casa="+S.room;
+  try{if(navigator.share){await navigator.share({title:"Mi Cocina",text:"Únete a nuestra cocina compartida",url:u});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(u);msg="Enlace copiado."}catch(e){msg="Copia el enlace de la casilla."}
+  render();
+}
+async function fetchRecipe(u){
+  let html="";
+  for(const p of ["https://api.allorigins.win/raw?url=","https://corsproxy.io/?url="]){
+    try{const r=await fetch(p+encodeURIComponent(u));if(r.ok){const t=await r.text();if(t.length>500){html=t;break}}}catch(e){}
+  }
+  if(!html)throw new Error("net");
+  const doc=new DOMParser().parseFromString(html,"text/html"),found=[];
+  const walk=o=>{if(!o||typeof o!=="object")return;if(Array.isArray(o))return o.forEach(walk);const t=o["@type"];if(t==="Recipe"||(Array.isArray(t)&&t.includes("Recipe")))found.push(o);walk(o["@graph"])};
+  doc.querySelectorAll('script[type="application/ld+json"]').forEach(x=>{try{walk(JSON.parse(x.textContent))}catch(e){}});
+  const rc=found.find(r=>Array.isArray(r.recipeIngredient)&&r.recipeIngredient.length);
+  if(!rc)throw new Error("none");
+  const dx=x=>{const t=document.createElement("textarea");t.innerHTML=String(x);return t.value.replace(/\s+/g," ").trim()};
+  return{title:dx(rc.name||""),ing:rc.recipeIngredient.map(dx).filter(Boolean)};
+}
+async function readLink(){
+  const u=val("uu").trim();
+  if(!/^https?:\/\//.test(u)){msg="Pega primero un enlace válido (https://…).";render();return}
+  busy=true;msg="";render();
+  try{const r=await fetchRecipe(u);busy=false;msg="Revisa los ingredientes y pulsa Guardar.";render({tt:r.title||val("tt"),uu:u,ii:r.ing.join("\n")})}
+  catch(e){busy=false;msg="No pude leer los ingredientes de esa web. Pégalos a mano.";render()}
+}
+function saveRec(){
+  const t=val("tt").trim()||"Receta",u=val("uu").trim(),lines=val("ii").split("\n").map(x=>x.trim()).filter(Boolean);
+  if(!lines.length){msg="Añade al menos un ingrediente (uno por línea).";render();return}
+  const old=edit?S.recipes.find(r=>r.id===edit):null,have=new Set(old?old.ing.filter(i=>i.have).map(i=>i.t):[]);
+  const ing=lines.map(t=>({t,have:have.has(t)}));
+  if(old)Object.assign(old,{title:t,url:u,ing,u:Date.now()});else S.recipes.unshift({id:Date.now(),title:t,url:u,ing,u:Date.now()});
+  edit=null;msg="";save();render({tt:"",uu:"",ii:""});
+}
+function recView(){
+  const out=h("div",{},h("div",{class:"card"},
+    h("b",{},edit?"Editar receta":"Nueva receta"),h("div",{style:"height:8px"}),
+    h("input",{id:"tt",placeholder:"Nombre de la receta"}),
+    h("input",{id:"uu",type:"url",placeholder:"Enlace de la receta"}),
+    h("button",{class:"g",style:"width:100%;margin-bottom:8px",onclick:readLink},busy?"Leyendo…":"📥 Leer ingredientes del enlace"),
+    h("textarea",{id:"ii",rows:"5",placeholder:"Ingredientes, uno por línea\n200 g de harina\n2 huevos\ncebolla"}),
+    h("div",{class:"row"},edit?h("button",{class:"g",onclick:()=>{edit=null;render({tt:"",uu:"",ii:""})}},"Cancelar"):h("span"),h("button",{onclick:saveRec},"Guardar receta")),
+    msg?h("div",{class:"warn"},msg):null));
+  if(S.recipes.length)out.append(h("p",{class:"mu"},"☑ Marca lo que ya tienes en casa: no entrará en la lista de la compra."));
+  else out.append(h("p",{class:"mu"},"Aún no hay recetas. Pega el enlace, copia los ingredientes de la receta y guárdala."));
+  S.recipes.forEach(r=>out.append(h("div",{class:"card"},
+    h("div",{class:"row"},h("b",{},r.title),h("span",{},
+      h("button",{class:"g sm",onclick:()=>{edit=r.id;render({tt:r.title,uu:r.url||"",ii:r.ing.map(i=>i.t).join("\n")});scrollTo(0,0)}},"Editar"),
+      h("button",{class:"g sm",onclick:()=>{S.recipes=S.recipes.filter(x=>x.id!==r.id);S.del[r.id]=Date.now();save();render()}},"✕"))),
+    r.url&&/^https?:\/\//.test(r.url)?h("a",{href:r.url,target:"_blank",rel:"noopener"},r.url):null,
+    h("ul",{},r.ing.map(i=>h("li",{},h("input",{type:"checkbox",class:"chk",...(i.have?{checked:""}:{}),onchange:e=>{i.have=e.target.checked;r.u=Date.now();save();render()}}),h("span",{class:i.have?"done":""},i.t)))))));
+  return out;
+}
+function shopView(){
+  const m=new Map();
+  S.recipes.forEach(r=>r.ing.forEach(i=>{if(i.have)return;const k=i.t.toLowerCase();if(!m.has(k))m.set(k,{k,t:i.t,recs:[]});m.get(k).recs.push(r.title)}));
+  const items=[...m.values()].sort((a,b)=>clean(a.t).localeCompare(clean(b.t),"es"));
+  if(!items.length)return h("p",{class:"mu"},S.recipes.length?"Ya tienes todo marcado: no hay nada que comprar.":"Añade alguna receta primero.");
+  const c=h("div",{class:"card"});
+  items.forEach(it=>{
+    const on=!!S.chk[it.k],q=encodeURIComponent(clean(it.t));
+    c.append(h("div",{style:"padding:7px 0;border-top:1px solid var(--ln)"},
+      h("label",{style:"display:flex;gap:8px;font-weight:500;margin:0"},
+        h("input",{type:"checkbox",class:"chk",...(on?{checked:""}:{}),onchange:e=>{S.chk[it.k]=e.target.checked;save();render()}}),
+        h("span",{class:on?"done":""},it.t)),
+      h("div",{class:"mu",style:"margin-left:26px"},[...new Set(it.recs)].join(" · ")),
+      h("div",{class:"lk",style:"margin-left:26px"},
+        h("a",{href:"https://www.google.com/search?q="+q+"+site%3Acarrefour.es%2Fsupermercado",target:"_blank",rel:"noopener"},"🔵 Carrefour"),
+        h("a",{href:"https://www.google.com/search?q="+q+"+site%3Atienda.mercadona.es",target:"_blank",rel:"noopener"},"🟢 Mercadona"))));
+  });
+  return h("div",{},h("div",{class:"row",style:"margin-bottom:10px"},h("span",{class:"mu"},items.length+" artículos"),h("button",{class:"g",onclick:()=>{S.chk={};save();render()}},"Desmarcar todo")),c,
+    h("p",{class:"mu"},"Los enlaces buscan ese ingrediente entre los productos de cada tienda."));
+}
+function calView(){
+  const y=cur.getFullYear(),m=cur.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,start=new Date(y,m,1-off),tk=key(new Date());
+  const g=h("div",{class:"cal"});
+  ["L","M","X","J","V","S","D"].forEach(d=>g.append(h("div",{class:"d"},d)));
+  for(let i=0;i<42;i++){
+    const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=key(d),p=S.plan[k]||{};
+    if(i>=35&&d.getMonth()!==m)break;
+    g.append(h("div",{class:"cell"+(k===tk?" t":"")+(d.getMonth()!==m?" o":""),onclick:()=>{sel=k;render()}},
+      h("b",{},String(d.getDate())),p.l?h("span",{},"☀️"+p.l):null,p.c?h("span",{},"🌙"+p.c):null));
+  }
+  const out=h("div",{},h("div",{class:"row",style:"margin-bottom:10px"},
+    h("button",{class:"g",onclick:()=>{cur=new Date(y,m-1,1);render()}},"‹"),h("b",{},MES[m]+" "+y),
+    h("button",{class:"g",onclick:()=>{cur=new Date(y,m+1,1);render()}},"›")),g,
+    h("p",{class:"mu"},"Toca un día para planificar comida ☀️ y cena 🌙."));
+  if(sel){
+    const [yy,mm,dd]=sel.split("-").map(Number),p=S.plan[sel]||{};
+    const gv=k=>val("f"+k).trim();
+    const f=(lab,k)=>h("div",{},h("div",{class:"row"},h("label",{},lab),h("span",{},
+      h("button",{class:"g sm",onclick:e=>{const v=gv(k);if(v){clip={txt:v};e.target.textContent="✓ Copiado"}}},"Copiar"),
+      h("button",{class:"g sm",onclick:()=>{const v=clip?(clip.txt||(clip.day&&(clip.day[k]||clip.day.l||clip.day.c))):"";if(v)$("f"+k).value=v}},"Pegar"))),
+      h("input",{list:"rs",value:p[k]||"",placeholder:"Elige una receta o escribe",id:"f"+k}));
+    out.append(h("div",{class:"sheet",onclick:e=>{if(e.target.classList.contains("sheet")){sel=null;render()}}},
+      h("div",{},h("b",{style:"font-size:18px"},dd+" de "+MES[mm-1]+" de "+yy),h("div",{style:"height:10px"}),
+        f("☀️ Comida","l"),f("🌙 Cena","c"),h("datalist",{id:"rs"},S.recipes.map(r=>h("option",{value:r.title}))),
+        h("div",{class:"row",style:"margin-bottom:12px"},
+          h("button",{class:"g",onclick:e=>{clip={day:{l:gv("l"),c:gv("c")}};e.target.textContent="✓ Día copiado"}},"Copiar día"),
+          h("button",{class:"g",onclick:()=>{if(clip&&clip.day){$("fl").value=clip.day.l;$("fc").value=clip.day.c}}},"Pegar día")),
+        h("div",{class:"row"},
+          h("button",{class:"g",onclick:()=>{S.plan[sel]={l:"",c:"",u:Date.now()};save();sel=null;render()}},"Borrar día"),
+          h("button",{onclick:()=>{const l=gv("l"),c=gv("c");S.plan[sel]={l,c,u:Date.now()};save();sel=null;render()}},"Guardar")))));
+  }
+  return out;
+}
+function menuView(){
+  const link=S.room?location.origin+location.pathname+"#casa="+S.room:"";
+  return h("div",{class:"sheet",onclick:e=>{if(e.target.classList.contains("sheet")){menu=false;msg="";render()}}},h("div",{},
+    h("b",{style:"font-size:18px"},"Cocina compartida"),
+    S.room?h("div",{},
+      h("p",{class:"mu"},"Activa. "+(syncMsg||"")+" Los cambios se sincronizan solos entre los móviles que se han unido."),
+      h("label",{},"Enlace para invitar (se usa una sola vez)"),
+      h("input",{readonly:"",value:link}),
+      h("button",{style:"width:100%;margin-bottom:8px",onclick:shareLink},"Enviar enlace"),
+      h("button",{class:"g",style:"width:100%;margin-bottom:8px",onclick:()=>{sync();msg="Sincronizando…";render()}},"Sincronizar ahora"),
+      h("button",{class:"g",style:"width:100%",onclick:()=>{S.room="";save(true);msg="Has salido. Tus datos se quedan en este móvil.";render()}},"Salir de la cocina compartida"))
+    :h("div",{},
+      h("p",{class:"mu"},"Crea una cocina compartida y envía el enlace a la otra persona una sola vez. Después los dos veis las mismas recetas y menús, y se actualiza solo. Al unirse no se borra nada: los datos se combinan."),
+      h("button",{style:"width:100%;margin-bottom:12px",onclick:createRoom},"Crear cocina compartida"),
+      h("label",{},"¿Te han pasado un código?"),h("input",{id:"cd",placeholder:"Código de la cocina"}),
+      h("button",{class:"g",onclick:()=>{const c=val("cd").trim().split("#casa=").pop();if(c){S.room=c;save(true);sync();msg="";render()}}},"Unirme")),
+    h("p",{class:"mu"},"Los datos compartidos se guardan en un servicio externo; solo accede quien tenga el enlace."),
+    msg?h("div",{class:"warn"},msg):null));
+}
+function render(f){
+  if(f)form=f;else if($("tt"))form={tt:val("tt"),uu:val("uu"),ii:val("ii")};
+  const t=$("tabs");t.replaceChildren();
+  [["rec","Ingredientes"],["shop","Compra"],["cal","Calendario"]].forEach(([k,n])=>t.append(h("button",{class:tab===k?"on":"",onclick:()=>{tab=k;msg="";render()}},n)));
+  const v=$("v");
+  v.replaceChildren(
+    offer&&offer!==S.room?h("div",{class:"card"},h("b",{},"Te han invitado a una cocina compartida"),h("p",{class:"mu"},"Tus recetas y menús actuales se conservan: se combinan con los de la casa."),h("div",{class:"row"},h("button",{class:"g",onclick:()=>{offer=null;render()}},"Ignorar"),h("button",{onclick:()=>{S.room=offer;offer=null;save(true);sync();render()}},"Unirme"))):null,
+    tab==="rec"?recView():tab==="shop"?shopView():calView(),
+    menu?menuView():null);
+  if(tab==="rec"){$("tt").value=form.tt;$("uu").value=form.uu;$("ii").value=form.ii}
+  stat();
+}
+$("mb").onclick=()=>{menu=true;msg="";render()};
+if(location.hash.startsWith("#casa=")){offer=location.hash.slice(6);try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+render();
+setInterval(()=>{if(S.room)sync()},20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});
+sync();
+</script></body></html>
